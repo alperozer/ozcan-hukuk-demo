@@ -21,6 +21,14 @@ PHONE_TR = "0232 464 30 00"
 PHONE_INTL = "+90 232 464 30 00"
 MAIL = "av.aydinozcan@hotmail.com"
 
+THEMES = {
+    # tema: (çıktı klasörü, ek stil dosyası, yazı tipleri, tema rengi, demo etiketi)
+    "editoryal": ("", None, None, "#F3EFE6", "A · Editoryal"),
+    "kurumsal": ("kurumsal/", "styles-kurumsal.css",
+                 "https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;1,6..72,400&display=swap",
+                 "#FFFFFF", "B · Kurumsal"),
+}
+
 FONTS = ("https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;"
          "0,9..144,400;1,9..144,300;1,9..144,400&family=IBM+Plex+Mono&family=IBM+Plex+Sans:wght@400;500&display=swap")
 
@@ -119,9 +127,13 @@ T = {
     ),
 }
 
-def page(*, out, src, lang, title, desc, path, active=None, schema=(), alternates=None, og_type="website"):
+def page(*, out, src, lang, title, desc, path, active=None, schema=(), alternates=None, og_type="website", theme="editoryal"):
     t = T[lang]
-    pre = "../" if out.startswith("en/") else ""
+    base, extra_css, fonts, theme_color, _ = THEMES[theme]
+    local = out  # tema klasörüne göre göreli yol
+    out = base + out
+    pre = "../" * out.count("/")
+    lang_pre = "../" if local.startswith("en/") else ""
     body = (SRC / src).read_text(encoding="utf-8")
     canonical = SITE + path
     alt = ""
@@ -133,8 +145,7 @@ def page(*, out, src, lang, title, desc, path, active=None, schema=(), alternate
     def nav(items):
         return "".join(f'<a href="{h}"{" aria-current=\"page\"" if k == active else ""}>{n}</a>' for n, h, k in items)
 
-    tr_href, en_href = (pre + "./" if pre else "./"), (pre + "en/" if not pre else "./")
-    if pre:  # en/ altındayız
+    if lang_pre:  # en/ altındayız
         tr_href, en_href = "../", "./"
     else:
         tr_href, en_href = "./", "en/"
@@ -158,14 +169,14 @@ def page(*, out, src, lang, title, desc, path, active=None, schema=(), alternate
   <meta property="og:image" content="{SITE}assets/og.png">
   <meta property="og:locale" content="{'tr_TR' if lang == 'tr' else 'en_GB'}">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="theme-color" content="#F3EFE6">
+  <meta name="theme-color" content="{theme_color}">
   <link rel="icon" href="{pre}assets/logo-mark.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="{FONTS}">
-  <link rel="stylesheet" href="{pre}styles.css">{ld}
+  <link rel="stylesheet" href="{fonts or FONTS}">
+  <link rel="stylesheet" href="{pre}styles.css">{f'{chr(10)}  <link rel="stylesheet" href="{pre}{extra_css}">' if extra_css else ''}{ld}
 </head>
-<body>
+<body class="theme-{theme}">
 <a class="skip-link" href="#icerik">{t['skip']}</a>
 {MARK}
 
@@ -231,7 +242,7 @@ def page(*, out, src, lang, title, desc, path, active=None, schema=(), alternate
   document.addEventListener('keydown', e => {{
     if (e.key === 'Escape' && mast.classList.contains('open')) {{ setOpen(false); btn.focus(); }}
   }});
-</script>
+</script>{demo_switch(theme, local, pre, lang)}
 </body>
 </html>
 """
@@ -240,30 +251,62 @@ def page(*, out, src, lang, title, desc, path, active=None, schema=(), alternate
     target.write_text(html, encoding="utf-8")
     return path
 
+def demo_switch(theme, local, pre, lang):
+    """Müşteri demosu için A/B tema geçiş düğmesi (canlıda çıkmaz)."""
+    if LIVE:
+        return ""
+    target = local.replace("index.html", "")
+    links = []
+    for key, (base, *_r, name) in THEMES.items():
+        href = (pre + base + target) or "./"
+        cur = ' aria-current="true"' if key == theme else ""
+        links.append(f'<a href="{href}"{cur}>{name}</a>')
+    label = "Tasarım seçeneği" if lang == "tr" else "Design option"
+    return f"""
+<nav class="demo-switch" aria-label="{label}">
+  <span>{label}</span>{''.join(links)}
+</nav>
+<style>
+  .demo-switch {{ position: fixed; left: 50%; bottom: 16px; transform: translateX(-50%); z-index: 100; display: flex; align-items: center; gap: 4px;
+    background: #111; color: #fff; border-radius: 999px; padding: 5px; font: 500 13px/1 system-ui, sans-serif; box-shadow: 0 10px 30px -10px rgba(0,0,0,.5); max-width: calc(100vw - 24px); }}
+  .demo-switch span {{ padding: 0 10px 0 12px; opacity: .65; white-space: nowrap; }}
+  .demo-switch a {{ color: #fff; text-decoration: none; padding: 10px 14px; border-radius: 999px; white-space: nowrap; }}
+  .demo-switch a[aria-current] {{ background: #fff; color: #111; }}
+  @media (max-width: 480px) {{ .demo-switch {{ left: 12px; right: 12px; transform: none; justify-content: center; }} .demo-switch span {{ display: none; }} .demo-switch a {{ flex: 1; text-align: center; padding: 11px 8px; }} }}
+  body {{ padding-bottom: 72px; }}
+</style>"""
+    
 ALT_HOME = [("tr", ""), ("en", "en/"), ("x-default", "")]
 
-pages = [
-    page(out="index.html", src="index.html", lang="tr", path="", alternates=ALT_HOME,
+def build(theme):
+  return [
+    page(theme=theme, out="index.html", src="index.html", lang="tr", path="", alternates=ALT_HOME,
          title="Özcan Hukuk Bürosu | İzmir Avukat · Bayraklı · 1993'ten beri",
          desc="İzmir Bayraklı'da 1993'ten beri avukatlık ve hukuki danışmanlık: ticaret, aile ve miras, gayrimenkul, ceza ve iş hukuku; yurt dışı bağlantılı dosyalar.",
          schema=[org_schema()]),
-    page(out="calisma-alanlari.html", src="calisma-alanlari.html", lang="tr", path="calisma-alanlari.html", active="alanlar",
+    page(theme=theme, out="calisma-alanlari.html", src="calisma-alanlari.html", lang="tr", path="calisma-alanlari.html", active="alanlar",
          title="Çalışma Alanları | Özcan Hukuk Bürosu, İzmir",
          desc="İzmir'de ticaret ve şirketler, aile ve miras, gayrimenkul ve inşaat, ceza, iş, fikri mülkiyet, vergi ve vatandaşlık hukukunda dava ve danışmanlık.",
          schema=[crumbs_schema([("Ana sayfa", ""), ("Çalışma Alanları", "calisma-alanlari.html")])]),
-    page(out="kvkk.html", src="kvkk.html", lang="tr", path="kvkk.html",
+    page(theme=theme, out="kvkk.html", src="kvkk.html", lang="tr", path="kvkk.html",
          title="KVKK Aydınlatma Metni | Özcan Hukuk Bürosu",
          desc="Özcan Hukuk Bürosu kişisel verilerin korunması aydınlatma metni.",
          schema=[crumbs_schema([("Ana sayfa", ""), ("KVKK Aydınlatma Metni", "kvkk.html")])]),
-    page(out="cerez-politikasi.html", src="cerez-politikasi.html", lang="tr", path="cerez-politikasi.html",
+    page(theme=theme, out="cerez-politikasi.html", src="cerez-politikasi.html", lang="tr", path="cerez-politikasi.html",
          title="Çerez Politikası | Özcan Hukuk Bürosu",
          desc="Özcan Hukuk Bürosu internet sitesi çerez politikası.",
          schema=[crumbs_schema([("Ana sayfa", ""), ("Çerez Politikası", "cerez-politikasi.html")])]),
-    page(out="en/index.html", src="en.html", lang="en", path="en/", alternates=ALT_HOME,
+    page(theme=theme, out="en/index.html", src="en.html", lang="en", path="en/", alternates=ALT_HOME,
          title="Özcan Law Office | Lawyers in İzmir, Turkey · Since 1993",
          desc="Law office in İzmir, Turkey since 1993: commercial, family, inheritance, real estate and criminal law. Cross-border matters; Turkish, English and Greek.",
          schema=[org_schema()]),
 ]
+
+pages = []
+for th in THEMES:
+    built = build(th)
+    if th == "editoryal":
+        pages = built
 
 sitemap = ['<?xml version="1.0" encoding="UTF-8"?>',
            '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">']

@@ -42,7 +42,7 @@
 }
   </script>
 </head>
-<body>
+<body class="theme-editoryal">
 <a class="skip-link" href="#icerik">İçeriğe geç</a>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <symbol id="mark" viewBox="-30 -61 60 97">
@@ -285,5 +285,17 @@
     if (e.key === 'Escape' && mast.classList.contains('open')) { setOpen(false); btn.focus(); }
   });
 </script>
+<nav class="demo-switch" aria-label="Tasarım seçeneği">
+  <span>Tasarım seçeneği</span><a href="calisma-alanlari.html" aria-current="true">A · Editoryal</a><a href="kurumsal/calisma-alanlari.html">B · Kurumsal</a>
+</nav>
+<style>
+  .demo-switch { position: fixed; left: 50%; bottom: 16px; transform: translateX(-50%); z-index: 100; display: flex; align-items: center; gap: 4px;
+    background: #111; color: #fff; border-radius: 999px; padding: 5px; font: 500 13px/1 system-ui, sans-serif; box-shadow: 0 10px 30px -10px rgba(0,0,0,.5); max-width: calc(100vw - 24px); }
+  .demo-switch span { padding: 0 10px 0 12px; opacity: .65; white-space: nowrap; }
+  .demo-switch a { color: #fff; text-decoration: none; padding: 10px 14px; border-radius: 999px; white-space: nowrap; }
+  .demo-switch a[aria-current] { background: #fff; color: #111; }
+  @media (max-width: 480px) { .demo-switch { left: 12px; right: 12px; transform: none; justify-content: center; } .demo-switch span { display: none; } .demo-switch a { flex: 1; text-align: center; padding: 11px 8px; } }
+  body { padding-bottom: 72px; }
+</style>
 </body>
 </html>
