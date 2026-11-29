@@ -1,0 +1,280 @@
+#!/usr/bin/env python3
+"""Özcan Hukuk sitesini derler.
+
+_src/ içindeki sayfa gövdelerini ortak başlık, menü ve alt bilgiyle birleştirip
+kök dizine (ve en/ klasörüne) yazar. Ayrıca sitemap.xml ve robots.txt üretir.
+
+Kullanım:  python3 _build.py            (demo: noindex açık)
+           python3 _build.py --live     (canlı: noindex kapalı)
+"""
+import json, sys
+from pathlib import Path
+
+ROOT = Path(__file__).parent
+SRC = ROOT / "_src"
+SITE = "https://www.ozcanhukuk.gen.tr/"
+LIVE = "--live" in sys.argv
+UPDATED = "2026-11-29"
+
+PHONE_TEL = "+902324643000"
+PHONE_TR = "0232 464 30 00"
+PHONE_INTL = "+90 232 464 30 00"
+MAIL = "av.aydinozcan@hotmail.com"
+
+FONTS = ("https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;"
+         "0,9..144,400;1,9..144,300;1,9..144,400&family=IBM+Plex+Mono&family=IBM+Plex+Sans:wght@400;500&display=swap")
+
+MARK = """<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="mark" viewBox="-30 -61 60 97">
+    <g fill="currentColor">
+      <path fill-rule="evenodd" d="M0,-32 C17,-32 27,-17 27,1 C27,19 17,34 0,34 C-17,34 -27,19 -27,1 C-27,-17 -17,-32 0,-32 Z M1.5,-28.5 C-9,-28.5 -16,-15 -16,1 C-16,17 -9,30.5 -1.5,30.5 C9,30.5 16,17 16,1 C16,-15 9,-28.5 1.5,-28.5 Z"/>
+      <g transform="translate(0,3)" style="fill: var(--scale, currentColor)">
+        <circle cx="0" cy="-59.5" r="2.2"/><rect x="-0.8" y="-58" width="1.6" height="6"/>
+        <rect x="-19" y="-53" width="38" height="1.6" rx="0.8"/>
+        <path d="M-13,-52 L-18.5,-41.5 L-17.5,-41.5 L-13,-50 L-8.5,-41.5 L-7.5,-41.5 Z"/><path d="M-19.5,-41.5 L-6.5,-41.5 Q-13,-35 -19.5,-41.5 Z"/>
+        <path d="M13,-52 L7.5,-41.5 L8.5,-41.5 L13,-50 L17.5,-41.5 L18.5,-41.5 Z"/><path d="M6.5,-41.5 L19.5,-41.5 Q13,-35 6.5,-41.5 Z"/>
+      </g>
+    </g>
+  </symbol>
+</svg>"""
+
+ICON_MAIL = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="1"/><path d="m3.5 6.5 8.5 6.5 8.5-6.5"/></svg>'
+ICON_PHONE = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>'
+
+ADDRESS = {
+    "@type": "PostalAddress",
+    "streetAddress": "Mansuroğlu Mah. 288/4 Sk. No:14 Eminoğlu Plaza K:7 D:72",
+    "addressLocality": "Bayraklı",
+    "addressRegion": "İzmir",
+    "addressCountry": "TR",
+}
+
+def org_schema():
+    people = [
+        ("Aydın Özcan", "Kurucu Avukat, Marka Vekili", "İstanbul Üniversitesi"),
+        ("Gizem Özcan", "Avukat", "İzmir Ekonomi Üniversitesi"),
+        ("Ayberk Özcan", "Avukat", "Yaşar Üniversitesi"),
+    ]
+    return {
+        "@context": "https://schema.org",
+        "@type": "LegalService",
+        "@id": SITE + "#buro",
+        "name": "Özcan Hukuk Bürosu",
+        "alternateName": "Özcan Law Office",
+        "url": SITE,
+        "logo": SITE + "assets/logo-mark.svg",
+        "image": SITE + "assets/og.png",
+        "telephone": PHONE_INTL,
+        "email": MAIL,
+        "foundingDate": "1993",
+        "founder": {"@type": "Person", "name": "Aydın Özcan"},
+        "address": ADDRESS,
+        "areaServed": ["İzmir", "Türkiye"],
+        "knowsLanguage": ["tr", "en", "el"],
+        "openingHoursSpecification": [{
+            "@type": "OpeningHoursSpecification",
+            "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+            "opens": "09:00", "closes": "18:00"}],
+        "employee": [{"@type": "Person", "name": n, "jobTitle": j,
+                      "alumniOf": {"@type": "CollegeOrUniversity", "name": u},
+                      "worksFor": {"@id": SITE + "#buro"}} for n, j, u in people],
+        "knowsAbout": ["Ticaret Hukuku", "Şirketler Hukuku", "Aile Hukuku", "Miras Hukuku",
+                       "Gayrimenkul Hukuku", "İnşaat Hukuku", "Ceza Hukuku", "İş Hukuku",
+                       "Fikri Mülkiyet Hukuku", "Vergi Hukuku", "Vatandaşlık Hukuku"],
+    }
+
+def crumbs_schema(items):
+    return {"@context": "https://schema.org", "@type": "BreadcrumbList",
+            "itemListElement": [{"@type": "ListItem", "position": i + 1, "name": n, "item": SITE + u}
+                                for i, (n, u) in enumerate(items)]}
+
+T = {
+    "tr": dict(
+        skip="İçeriğe geç", home="Özcan Hukuk Bürosu, ana sayfa", menu_open="Menüyü aç", menu_close="Menüyü kapat",
+        strip_l="İzmir · Bayraklı", strip_c="Kuruluş 1993 · İzmir Barosu", lang_label="Dil seçimi",
+        nav_l=[("Büro", "./#buro", "buro"), ("Çalışma Alanları", "calisma-alanlari.html", "alanlar"), ("Uluslararası", "./#uluslararasi", "intl")],
+        nav_r=[("Ekip", "./#ekip", "ekip"), ("İletişim", "./#iletisim", "iletisim")],
+        nav_label_l="Ana menü", nav_label_r="İkincil menü",
+        call=f"Büroyu ara: {PHONE_TR}", mail=f"E-posta gönder: {MAIL}", phone=PHONE_TR,
+        foot_text="1993'ten bu yana İzmir'de avukatlık ve hukuki danışmanlık.",
+        foot_pages="Sayfalar", foot_contact="İletişim",
+        pages=[("Ana sayfa", "./"), ("Çalışma Alanları", "calisma-alanlari.html"), ("Ekibimiz", "./#ekip"), ("English", "en/")],
+        legal=[("KVKK Aydınlatma Metni", "kvkk.html"), ("Çerez Politikası", "cerez-politikasi.html")],
+        disclaimer="Bu sitedeki bilgiler genel bilgilendirme amaçlıdır ve hukuki görüş niteliği taşımaz.",
+        address="Eminoğlu Plaza K:7 D:72<br>Bayraklı / İzmir",
+    ),
+    "en": dict(
+        skip="Skip to content", home="Özcan Law Office, home", menu_open="Open menu", menu_close="Close menu",
+        strip_l="İzmir · Turkey", strip_c="Est. 1993 · İzmir Bar", lang_label="Language",
+        nav_l=[("The Office", "./#about", "about"), ("Practice Areas", "./#areas", "areas"), ("International", "./#international", "intl")],
+        nav_r=[("Team", "./#team", "team"), ("Contact", "./#contact", "contact")],
+        nav_label_l="Main menu", nav_label_r="Secondary menu",
+        call=f"Call the office: {PHONE_INTL}", mail=f"Send an email: {MAIL}", phone=PHONE_INTL,
+        foot_text="Legal counsel and representation in İzmir since 1993.",
+        foot_pages="Pages", foot_contact="Contact",
+        pages=[("Home", "./"), ("Practice Areas", "./#areas"), ("Team", "./#team"), ("Türkçe", "../")],
+        legal=[("Privacy notice (Turkish)", "../kvkk.html"), ("Cookie policy (Turkish)", "../cerez-politikasi.html")],
+        disclaimer="The information on this website is for general information only and does not constitute legal advice.",
+        address="Eminoğlu Plaza, Floor 7, No 72<br>Bayraklı, İzmir, Turkey",
+    ),
+}
+
+def page(*, out, src, lang, title, desc, path, active=None, schema=(), alternates=None, og_type="website"):
+    t = T[lang]
+    pre = "../" if out.startswith("en/") else ""
+    body = (SRC / src).read_text(encoding="utf-8")
+    canonical = SITE + path
+    alt = ""
+    if alternates:
+        alt = "".join(f'\n  <link rel="alternate" hreflang="{h}" href="{SITE + u}">' for h, u in alternates)
+    ld = "".join(f'\n  <script type="application/ld+json">\n{json.dumps(s, ensure_ascii=False, indent=2)}\n  </script>' for s in schema)
+    robots = '' if LIVE else '\n  <meta name="robots" content="noindex, nofollow"><!-- DEMO: canlıda "python3 _build.py --live" ile kaldırılır -->'
+
+    def nav(items):
+        return "".join(f'<a href="{h}"{" aria-current=\"page\"" if k == active else ""}>{n}</a>' for n, h, k in items)
+
+    tr_href, en_href = (pre + "./" if pre else "./"), (pre + "en/" if not pre else "./")
+    if pre:  # en/ altındayız
+        tr_href, en_href = "../", "./"
+    else:
+        tr_href, en_href = "./", "en/"
+    lang_html = (f'<a href="{tr_href}" lang="tr" hreflang="tr"{" aria-current=\"true\"" if lang == "tr" else ""}>TR</a>'
+                 f'<span aria-hidden="true">/</span>'
+                 f'<a href="{en_href}" lang="en" hreflang="en"{" aria-current=\"true\"" if lang == "en" else ""}>EN</a>')
+
+    html = f"""<!doctype html>
+<html lang="{lang}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">{robots}
+  <title>{title}</title>
+  <meta name="description" content="{desc}">
+  <link rel="canonical" href="{canonical}">{alt}
+  <meta property="og:type" content="{og_type}">
+  <meta property="og:site_name" content="Özcan Hukuk Bürosu">
+  <meta property="og:title" content="{title}">
+  <meta property="og:description" content="{desc}">
+  <meta property="og:url" content="{canonical}">
+  <meta property="og:image" content="{SITE}assets/og.png">
+  <meta property="og:locale" content="{'tr_TR' if lang == 'tr' else 'en_GB'}">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#F3EFE6">
+  <link rel="icon" href="{pre}assets/logo-mark.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="{FONTS}">
+  <link rel="stylesheet" href="{pre}styles.css">{ld}
+</head>
+<body>
+<a class="skip-link" href="#icerik">{t['skip']}</a>
+{MARK}
+
+<header>
+  <div class="strip"><div class="wrap">
+    <span class="label">{t['strip_l']}</span>
+    <span class="label hide-sm">{t['strip_c']}</span>
+    <div class="lang label" role="group" aria-label="{t['lang_label']}">{lang_html}</div>
+  </div></div>
+  <div class="mast" id="mast"><div class="wrap">
+    <nav class="nav nav-l" id="nav-l" aria-label="{t['nav_label_l']}">{nav(t['nav_l'])}</nav>
+    <a class="brand" href="./" aria-label="{t['home']}"><svg><use href="#mark"/></svg><span>Özcan Hukuk</span></a>
+    <nav class="nav nav-r" id="nav-r" aria-label="{t['nav_label_r']}">{nav(t['nav_r'])}<a class="phone" href="tel:{PHONE_TEL}">{t['phone']}</a></nav>
+    <div class="mobile-actions">
+      <a class="icon-btn" href="mailto:{MAIL}" aria-label="{t['mail']}">{ICON_MAIL}</a>
+      <a class="icon-btn" href="tel:{PHONE_TEL}" aria-label="{t['call']}">{ICON_PHONE}</a>
+      <button class="icon-btn menu-btn" aria-controls="nav-l nav-r" aria-expanded="false" aria-label="{t['menu_open']}" data-open="{t['menu_open']}" data-close="{t['menu_close']}"><span></span><span></span></button>
+    </div>
+  </div></div>
+</header>
+
+<main id="icerik">
+{body}
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <a class="brand" href="./" aria-label="{t['home']}"><svg><use href="#mark"/></svg><span>Özcan Hukuk</span></a>
+        <p>{t['foot_text']}</p>
+      </div>
+      <nav aria-label="{t['foot_pages']}">
+        <p class="label">{t['foot_pages']}</p>
+        <ul>{''.join(f'<li><a href="{h}">{n}</a></li>' for n, h in t['pages'])}</ul>
+      </nav>
+      <div>
+        <p class="label">{t['foot_contact']}</p>
+        <ul>
+          <li><a href="tel:{PHONE_TEL}">{t['phone']}</a></li>
+          <li><a href="mailto:{MAIL}">{MAIL}</a></li>
+          <li>{t['address']}</li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-note">
+      <p>{t['disclaimer']} © {UPDATED[:4]} Özcan Hukuk Bürosu</p>
+      <p>{' · '.join(f'<a href="{h}">{n}</a>' for n, h in t['legal'])}</p>
+    </div>
+  </div>
+</footer>
+
+<script>
+  const mast = document.getElementById('mast');
+  const btn = mast.querySelector('.menu-btn');
+  const setOpen = (open) => {{
+    mast.classList.toggle('open', open);
+    btn.setAttribute('aria-expanded', open);
+    btn.setAttribute('aria-label', open ? btn.dataset.close : btn.dataset.open);
+  }};
+  btn.addEventListener('click', () => setOpen(!mast.classList.contains('open')));
+  mast.querySelectorAll('.nav a').forEach(a => a.addEventListener('click', () => setOpen(false)));
+  document.addEventListener('keydown', e => {{
+    if (e.key === 'Escape' && mast.classList.contains('open')) {{ setOpen(false); btn.focus(); }}
+  }});
+</script>
+</body>
+</html>
+"""
+    target = ROOT / out
+    target.parent.mkdir(parents=True, exist_ok=True)
+    target.write_text(html, encoding="utf-8")
+    return path
+
+ALT_HOME = [("tr", ""), ("en", "en/"), ("x-default", "")]
+
+pages = [
+    page(out="index.html", src="index.html", lang="tr", path="", alternates=ALT_HOME,
+         title="Özcan Hukuk Bürosu | İzmir Avukat · Bayraklı · 1993'ten beri",
+         desc="İzmir Bayraklı'da 1993'ten beri avukatlık ve hukuki danışmanlık: ticaret, aile ve miras, gayrimenkul, ceza ve iş hukuku; yurt dışı bağlantılı dosyalar.",
+         schema=[org_schema()]),
+    page(out="calisma-alanlari.html", src="calisma-alanlari.html", lang="tr", path="calisma-alanlari.html", active="alanlar",
+         title="Çalışma Alanları | Özcan Hukuk Bürosu, İzmir",
+         desc="İzmir'de ticaret ve şirketler, aile ve miras, gayrimenkul ve inşaat, ceza, iş, fikri mülkiyet, vergi ve vatandaşlık hukukunda dava ve danışmanlık.",
+         schema=[crumbs_schema([("Ana sayfa", ""), ("Çalışma Alanları", "calisma-alanlari.html")])]),
+    page(out="kvkk.html", src="kvkk.html", lang="tr", path="kvkk.html",
+         title="KVKK Aydınlatma Metni | Özcan Hukuk Bürosu",
+         desc="Özcan Hukuk Bürosu kişisel verilerin korunması aydınlatma metni.",
+         schema=[crumbs_schema([("Ana sayfa", ""), ("KVKK Aydınlatma Metni", "kvkk.html")])]),
+    page(out="cerez-politikasi.html", src="cerez-politikasi.html", lang="tr", path="cerez-politikasi.html",
+         title="Çerez Politikası | Özcan Hukuk Bürosu",
+         desc="Özcan Hukuk Bürosu internet sitesi çerez politikası.",
+         schema=[crumbs_schema([("Ana sayfa", ""), ("Çerez Politikası", "cerez-politikasi.html")])]),
+    page(out="en/index.html", src="en.html", lang="en", path="en/", alternates=ALT_HOME,
+         title="Özcan Law Office | Lawyers in İzmir, Turkey · Since 1993",
+         desc="Law office in İzmir, Turkey since 1993: commercial, family, inheritance, real estate and criminal law. Cross-border matters; Turkish, English and Greek.",
+         schema=[org_schema()]),
+]
+
+sitemap = ['<?xml version="1.0" encoding="UTF-8"?>',
+           '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">']
+for p in pages:
+    sitemap.append(f"  <url><loc>{SITE + p}</loc><lastmod>{UPDATED}</lastmod>")
+    if p in ("", "en/"):
+        for h, u in ALT_HOME:
+            sitemap.append(f'    <xhtml:link rel="alternate" hreflang="{h}" href="{SITE + u}"/>')
+    sitemap.append("  </url>")
+sitemap.append("</urlset>")
+(ROOT / "sitemap.xml").write_text("\n".join(sitemap) + "\n", encoding="utf-8")
+(ROOT / "robots.txt").write_text(f"User-agent: *\nAllow: /\n\nSitemap: {SITE}sitemap.xml\n", encoding="utf-8")
+
+print(("CANLI" if LIVE else "DEMO (noindex)") + f" · {len(pages)} sayfa yazıldı")
