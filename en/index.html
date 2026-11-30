@@ -18,12 +18,13 @@
   <meta property="og:image" content="https://www.ozcanhukuk.gen.tr/assets/og.png">
   <meta property="og:locale" content="en_GB">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="theme-color" content="#F3EFE6">
+  <meta name="theme-color" content="#FFFFFF">
   <link rel="icon" href="../assets/logo-mark.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;1,9..144,300;1,9..144,400&family=IBM+Plex+Mono&family=IBM+Plex+Sans:wght@400;500&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;1,6..72,400&display=swap">
   <link rel="stylesheet" href="../styles.css">
+  <link rel="stylesheet" href="../styles-kurumsal.css">
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -125,7 +126,7 @@
 }
   </script>
 </head>
-<body class="theme-editoryal">
+<body class="theme-kurumsal">
 <a class="skip-link" href="#icerik">Skip to content</a>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <symbol id="mark" viewBox="-30 -61 60 97">
@@ -190,13 +191,14 @@
       </div>
     </section>
 
-    <div class="ticker" role="list" aria-label="Key facts">
-      <div role="listitem"><b>2014–2018</b>Founding partner served two terms as President of the İzmir Bar</div>
-      <div role="listitem"><b>4 countries</b>Cooperation in Greece, Germany, Bulgaria and the UK</div>
-      <div role="listitem"><b>3 languages</b>Turkish, English and Greek</div>
-      <div role="listitem"><b>3 lawyers</b>Aydın, Gizem and Ayberk Özcan</div>
-    </div>
   </div>
+
+  <figure class="motto">
+    <div class="wrap">
+      <blockquote lang="tr"><p>İstiklal, istikbal, hürriyet ve her şey <i>adaletle kaimdir.</i></p></blockquote>
+      <figcaption><span class="sig" aria-hidden="true"></span><span class="label">Mustafa Kemal Atatürk</span><span class="motto-tr" lang="en">“Independence, the future, freedom — everything rests on justice.”</span></figcaption>
+    </div>
+  </figure>
 
   <section class="section" id="about" aria-labelledby="about-title">
     <div class="wrap">
@@ -280,14 +282,14 @@
           <div class="portrait" aria-hidden="true"><svg><use href="#mark"/></svg></div>
           <p class="label">Lawyer</p>
           <h3>Gizem Özcan</h3>
-          <p>Graduated from İzmir University of Economics Faculty of Law in 2018. Trained at law offices with international practices and is a member of ELSA. Completed her legal traineeship at the İzmir Bar.</p>
+          <p>Graduated from İzmir University of Economics Faculty of Law in 2018. Trained at law offices with international practices and is a member of ELSA and the Turkish Association of University Women. Completed her legal traineeship at the İzmir Bar.</p>
           <p class="langs">Turkish · English · French · Greek</p>
         </article>
         <article class="person">
           <div class="portrait" aria-hidden="true"><svg><use href="#mark"/></svg></div>
           <p class="label">Lawyer</p>
           <h3>Ayberk Özcan</h3>
-          <p>Graduated from Yaşar University Faculty of Law in 2024 and completed his legal traineeship at the İzmir Bar. Currently pursuing an LL.M. in International Trade Law at the University of Essex.</p>
+          <p>Graduated from Yaşar University Faculty of Law in 2024, passed the Legal Professions Entrance Exam (HMGS) and completed his legal traineeship at the İzmir Bar. Currently pursuing an LL.M. in International Trade Law at the University of Essex.</p>
           <p class="langs">Turkish · English · Greek</p>
         </article>
       </div>
@@ -361,17 +363,5 @@
     if (e.key === 'Escape' && mast.classList.contains('open')) { setOpen(false); btn.focus(); }
   });
 </script>
-<nav class="demo-switch" aria-label="Design option">
-  <span>Design option</span><a href="../en/" aria-current="true">A · Editoryal</a><a href="../kurumsal/en/">B · Kurumsal</a>
-</nav>
-<style>
-  .demo-switch { position: fixed; left: 50%; bottom: 16px; transform: translateX(-50%); z-index: 100; display: flex; align-items: center; gap: 4px;
-    background: #111; color: #fff; border-radius: 999px; padding: 5px; font: 500 13px/1 system-ui, sans-serif; box-shadow: 0 10px 30px -10px rgba(0,0,0,.5); max-width: calc(100vw - 24px); }
-  .demo-switch span { padding: 0 10px 0 12px; opacity: .65; white-space: nowrap; }
-  .demo-switch a { color: #fff; text-decoration: none; padding: 10px 14px; border-radius: 999px; white-space: nowrap; }
-  .demo-switch a[aria-current] { background: #fff; color: #111; }
-  @media (max-width: 480px) { .demo-switch { left: 12px; right: 12px; transform: none; justify-content: center; } .demo-switch span { display: none; } .demo-switch a { flex: 1; text-align: center; padding: 11px 8px; } }
-  body { padding-bottom: 72px; }
-</style>
 </body>
 </html>

@@ -23,8 +23,8 @@ MAIL = "av.aydinozcan@hotmail.com"
 
 THEMES = {
     # tema: (çıktı klasörü, ek stil dosyası, yazı tipleri, tema rengi, demo etiketi)
-    "editoryal": ("", None, None, "#F3EFE6", "A · Editoryal"),
-    "kurumsal": ("kurumsal/", "styles-kurumsal.css",
+    # Müşteri 30.11.2026'da B · Kurumsal'ı seçti; A · Editoryal kaldırıldı (git geçmişinde duruyor).
+    "kurumsal": ("", "styles-kurumsal.css",
                  "https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;1,6..72,400&display=swap",
                  "#FFFFFF", "B · Kurumsal"),
 }
@@ -127,7 +127,7 @@ T = {
     ),
 }
 
-def page(*, out, src, lang, title, desc, path, active=None, schema=(), alternates=None, og_type="website", theme="editoryal"):
+def page(*, out, src, lang, title, desc, path, active=None, schema=(), alternates=None, og_type="website", theme="kurumsal"):
     t = T[lang]
     base, extra_css, fonts, theme_color, _ = THEMES[theme]
     local = out  # tema klasörüne göre göreli yol
@@ -253,7 +253,7 @@ def page(*, out, src, lang, title, desc, path, active=None, schema=(), alternate
 
 def demo_switch(theme, local, pre, lang):
     """Müşteri demosu için A/B tema geçiş düğmesi (canlıda çıkmaz)."""
-    if LIVE:
+    if LIVE or len(THEMES) < 2:
         return ""
     target = local.replace("index.html", "")
     links = []
@@ -305,7 +305,7 @@ def build(theme):
 pages = []
 for th in THEMES:
     built = build(th)
-    if th == "editoryal":
+    if not THEMES[th][0]:  # kök dizindeki tema sitemap'e girer
         pages = built
 
 sitemap = ['<?xml version="1.0" encoding="UTF-8"?>',

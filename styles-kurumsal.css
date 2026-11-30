@@ -65,11 +65,19 @@ h1, h2, h3 { font-weight: 400; letter-spacing: -.02em; line-height: 1.08; font-v
 .numbered a { font: 500 1.02rem/1.3 var(--sans); padding: 11px 0; }
 .numbered a::before { font: 600 .72rem var(--sans); color: var(--wine); }
 
-.ticker { border-bottom: 0; gap: 16px; padding: 8px 0 24px; position: relative; z-index: 1; }
-.ticker div, .ticker div:first-child, .ticker div + div {
-  border: 0; background: var(--paper-2); border-radius: var(--radius); padding: 22px 24px;
-}
-.ticker b { font: 400 1.75rem/1.15 var(--serif); }
+/* Atatürk sözü */
+.motto { margin: 0; background: var(--ink); color: #fff; position: relative; z-index: 1; }
+.motto .wrap { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 24px 64px; padding-top: 64px; padding-bottom: 64px; }
+.motto blockquote { margin: 0; }
+.motto blockquote p { margin: 0; font: 400 clamp(1.7rem, 3.2vw, 2.7rem)/1.2 var(--serif); letter-spacing: -.015em; text-wrap: balance; }
+.motto blockquote p::before { content: "“"; color: var(--wine-soft); margin-right: .05em; }
+.motto blockquote p::after { content: "”"; color: var(--wine-soft); }
+.motto blockquote i { color: var(--wine-soft); }
+.motto figcaption { display: grid; justify-items: start; gap: 10px; border-left: 1px solid rgba(255,255,255,.2); padding-left: 32px; }
+.motto .sig { display: block; width: 190px; aspect-ratio: 572 / 205; background: #fff;
+  -webkit-mask: url("assets/ataturk-imza.svg") no-repeat center / contain; mask: url("assets/ataturk-imza.svg") no-repeat center / contain; }
+.motto .label { color: var(--wine-soft); border: 0; padding: 0; }
+.motto .motto-tr { max-width: 22em; font-size: .9rem; color: rgba(255,255,255,.72); }
 
 /* Bölümler */
 .section { border-bottom: 0; padding: 112px 0; }
@@ -148,14 +156,14 @@ h1, h2, h3 { font-weight: 400; letter-spacing: -.02em; line-height: 1.08; font-v
   .hero::before { right: -160px; top: -40px; width: 380px; height: 615px; opacity: .8; }
   .hero-lead { border-bottom: 0; padding: 48px 0 24px; }
   .hero-side { padding-top: 8px; padding-bottom: 8px; }
-  .ticker div:nth-child(n+3) { border-top: 0; }
+  .motto .wrap { grid-template-columns: 1fr; padding-top: 48px; padding-bottom: 48px; }
+  .motto figcaption { border-left: 0; padding-left: 0; }
+  .motto .sig { width: 150px; }
   .area:nth-child(even) { padding-left: 28px; border-left: 1px solid var(--rule); }
   .person { padding-right: 16px; } .person + .person { padding-left: 16px; }
   .toc { top: auto; }
 }
 @media (max-width: 640px) {
-  .ticker { gap: 10px; }
-  .ticker div, .ticker div:first-child, .ticker div + div, .ticker div:nth-child(odd) { padding: 16px; }
   .area, .area:nth-child(even), .area:not(:nth-child(3n+1)) { padding: 22px; border-left: 1px solid var(--rule); }
   .person, .person + .person { padding: 14px 14px 6px; border: 1px solid var(--rule); }
   .section { padding: 72px 0; }
