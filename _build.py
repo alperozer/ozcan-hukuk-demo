@@ -71,7 +71,7 @@ ADDRESS = {
 def org_schema():
     people = [
         ("Aydın Özcan", "Kurucu Avukat, Marka Vekili", "İstanbul Üniversitesi"),
-        ("Gizem Özcan", "Avukat", "İzmir Ekonomi Üniversitesi"),
+        ("Gizem Özcan Haliloğlu", "Avukat", "İzmir Ekonomi Üniversitesi"),
         ("Ayberk Özcan", "Avukat", "Yaşar Üniversitesi"),
     ]
     return {
