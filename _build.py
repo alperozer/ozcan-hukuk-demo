@@ -99,7 +99,8 @@ def org_schema():
                       "worksFor": {"@id": SITE + "#buro"}} for n, j, u in people],
         "knowsAbout": ["Ticaret Hukuku", "Şirketler Hukuku", "Aile Hukuku", "Miras Hukuku",
                        "Gayrimenkul Hukuku", "İnşaat Hukuku", "Ceza Hukuku", "İş Hukuku",
-                       "Fikri Mülkiyet Hukuku", "Vergi Hukuku", "Vatandaşlık Hukuku"],
+                       "Fikri Mülkiyet Hukuku", "Bilişim Hukuku", "Kişisel Verilerin Korunması",
+                       "Avrupa Birliği Hukuku", "Vergi Hukuku", "Vatandaşlık Hukuku"],
     }
 
 def crumbs_schema(items):
@@ -314,7 +315,7 @@ def build(theme):
          schema=[org_schema()]),
     page(theme=theme, out="calisma-alanlari.html", src="calisma-alanlari.html", lang="tr", path="calisma-alanlari.html", active="alanlar",
          title="Çalışma Alanları | Özcan Hukuk Bürosu, İzmir",
-         desc="İzmir'de ticaret ve şirketler, aile ve miras, gayrimenkul ve inşaat, ceza, iş, fikri mülkiyet, vergi ve vatandaşlık hukukunda dava ve danışmanlık.",
+         desc="İzmir'de ticaret ve şirketler, aile ve miras, gayrimenkul, ceza, iş, fikri mülkiyet, bilişim, AB, vergi ve vatandaşlık hukukunda dava ve danışmanlık.",
          schema=[crumbs_schema([("Ana sayfa", ""), ("Çalışma Alanları", "calisma-alanlari.html")])]),
     page(theme=theme, out="kvkk.html", src="kvkk.html", lang="tr", path="kvkk.html",
          title="KVKK Aydınlatma Metni | Özcan Hukuk Bürosu",
