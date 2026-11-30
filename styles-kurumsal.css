@@ -115,6 +115,9 @@ html[lang="el"] .brand .brand-sub { letter-spacing: .12em; margin-right: -.12em;
 .person, .person + .person { background: #fff; border: 1px solid var(--rule); border-radius: var(--radius); padding: 16px 16px 8px; }
 .portrait { border-radius: 4px; border: 0; background: var(--paper-2); }
 .portrait svg { opacity: .12; }
+.portrait.photo { overflow: hidden; background: #E5E5E5; }
+.portrait.photo img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 20%; }
+@media (max-width: 640px) { .portrait.photo { aspect-ratio: 4 / 5; } }
 .person h3 { font-size: 1.7rem; }
 .person .langs { font: 500 .78rem var(--sans); letter-spacing: .04em; text-transform: none; }
 
