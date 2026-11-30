@@ -16,6 +16,7 @@
   --radius: 6px;
 }
 html { scroll-padding-top: 100px; }
+html[lang="el"] { --serif: "Literata", Georgia, serif; }
 main { overflow-x: clip; }
 body { color: #1F2937; font-size: 17px; }
 h1, h2, h3 { font-weight: 400; letter-spacing: -.02em; line-height: 1.08; font-variation-settings: normal; }

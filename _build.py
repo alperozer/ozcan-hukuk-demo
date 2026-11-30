@@ -2,7 +2,7 @@
 """Özcan Hukuk sitesini derler.
 
 _src/ içindeki sayfa gövdelerini ortak başlık, menü ve alt bilgiyle birleştirip
-kök dizine (ve en/ klasörüne) yazar. Ayrıca sitemap.xml ve robots.txt üretir.
+kök dizine (ve her dil için kendi klasörüne: en/, el/ …) yazar. Ayrıca sitemap.xml ve robots.txt üretir.
 
 Kullanım:  python3 _build.py            (demo: noindex açık)
            python3 _build.py --live     (canlı: noindex kapalı)
@@ -14,7 +14,7 @@ ROOT = Path(__file__).parent
 SRC = ROOT / "_src"
 SITE = "https://www.ozcanhukuk.gen.tr/"
 LIVE = "--live" in sys.argv
-UPDATED = "2026-11-29"
+UPDATED = "2026-11-30"
 
 PHONE_TEL = "+902324643000"
 PHONE_TR = "0232 464 30 00"
@@ -48,6 +48,17 @@ MARK = """<svg width="0" height="0" style="position:absolute" aria-hidden="true"
 
 ICON_MAIL = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="1"/><path d="m3.5 6.5 8.5 6.5 8.5-6.5"/></svg>'
 ICON_PHONE = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>'
+
+# Diller: (kod, klasör, menüdeki kısaltma, og:locale, ana sayfa kaynağı)
+# Yeni dil eklemek için: buraya bir satır, T sözlüğüne çeviriler, _src/<kod>.html sayfası.
+LANGS = [
+    ("tr", "",    "TR", "tr_TR", "index.html"),
+    ("en", "en/", "EN", "en_GB", "en.html"),
+    ("el", "el/", "EL", "el_GR", "el.html"),
+]
+LANG_DIR = {c: d for c, d, *_ in LANGS}
+# Kurumsal temanın serif yazısı (Newsreader) Yunan harfi içermez; Yunanca sayfaya Literata eklenir.
+LANG_FONTS = {"el": "&family=Literata:ital,opsz,wght@0,7..72,400;1,7..72,400"}
 
 ADDRESS = {
     "@type": "PostalAddress",
@@ -106,7 +117,7 @@ T = {
         call=f"Büroyu ara: {PHONE_TR}", mail=f"E-posta gönder: {MAIL}", phone=PHONE_TR,
         foot_text="1993'ten bu yana İzmir'de avukatlık ve hukuki danışmanlık.",
         foot_pages="Sayfalar", foot_contact="İletişim",
-        pages=[("Ana sayfa", "./"), ("Çalışma Alanları", "calisma-alanlari.html"), ("Ekibimiz", "./#ekip"), ("English", "en/")],
+        pages=[("Ana sayfa", "./"), ("Çalışma Alanları", "calisma-alanlari.html"), ("Ekibimiz", "./#ekip"), ("English", "en/"), ("Ελληνικά", "el/")],
         legal=[("KVKK Aydınlatma Metni", "kvkk.html"), ("Çerez Politikası", "cerez-politikasi.html")],
         disclaimer="Bu sitedeki bilgiler genel bilgilendirme amaçlıdır ve hukuki görüş niteliği taşımaz.",
         address="Eminoğlu Plaza K:7 D:72<br>Bayraklı / İzmir",
@@ -120,10 +131,24 @@ T = {
         call=f"Call the office: {PHONE_INTL}", mail=f"Send an email: {MAIL}", phone=PHONE_INTL,
         foot_text="Legal counsel and representation in İzmir since 1993.",
         foot_pages="Pages", foot_contact="Contact",
-        pages=[("Home", "./"), ("Practice Areas", "./#areas"), ("Team", "./#team"), ("Türkçe", "../")],
+        pages=[("Home", "./"), ("Practice Areas", "./#areas"), ("Team", "./#team"), ("Türkçe", "../"), ("Ελληνικά", "../el/")],
         legal=[("Privacy notice (Turkish)", "../kvkk.html"), ("Cookie policy (Turkish)", "../cerez-politikasi.html")],
         disclaimer="The information on this website is for general information only and does not constitute legal advice.",
         address="Eminoğlu Plaza, Floor 7, No 72<br>Bayraklı, İzmir, Turkey",
+    ),
+    "el": dict(
+        skip="Μετάβαση στο περιεχόμενο", home="Δικηγορικό Γραφείο Özcan, αρχική σελίδα", menu_open="Άνοιγμα μενού", menu_close="Κλείσιμο μενού",
+        strip_l="Σμύρνη · Τουρκία", strip_c="Από το 1993 · Δικηγορικός Σύλλογος Σμύρνης", lang_label="Γλώσσα",
+        nav_l=[("Το Γραφείο", "./#grafeio", "grafeio"), ("Τομείς", "./#tomeis", "tomeis"), ("Διεθνή", "./#diethni", "intl")],
+        nav_r=[("Ομάδα", "./#omada", "omada"), ("Επικοινωνία", "./#epikoinonia", "epikoinonia")],
+        nav_label_l="Κύριο μενού", nav_label_r="Δευτερεύον μενού",
+        call=f"Καλέστε το γραφείο: {PHONE_INTL}", mail=f"Στείλτε email: {MAIL}", phone=PHONE_INTL,
+        foot_text="Νομικές υπηρεσίες και εκπροσώπηση στη Σμύρνη από το 1993.",
+        foot_pages="Σελίδες", foot_contact="Επικοινωνία",
+        pages=[("Αρχική", "./"), ("Τομείς", "./#tomeis"), ("Ομάδα", "./#omada"), ("Türkçe", "../"), ("English", "../en/")],
+        legal=[("Ενημέρωση απορρήτου (στα τουρκικά)", "../kvkk.html"), ("Πολιτική cookies (στα τουρκικά)", "../cerez-politikasi.html")],
+        disclaimer="Οι πληροφορίες του ιστότοπου είναι γενικού χαρακτήρα και δεν αποτελούν νομική συμβουλή.",
+        address="Eminoğlu Plaza, 7ος όροφος, αρ. 72<br>Bayraklı, Σμύρνη, Τουρκία",
     ),
 }
 
@@ -133,7 +158,7 @@ def page(*, out, src, lang, title, desc, path, active=None, schema=(), alternate
     local = out  # tema klasörüne göre göreli yol
     out = base + out
     pre = "../" * out.count("/")
-    lang_pre = "../" if local.startswith("en/") else ""
+    lang_pre = "../" if LANG_DIR[lang] else ""
     body = (SRC / src).read_text(encoding="utf-8")
     canonical = SITE + path
     alt = ""
@@ -145,13 +170,9 @@ def page(*, out, src, lang, title, desc, path, active=None, schema=(), alternate
     def nav(items):
         return "".join(f'<a href="{h}"{" aria-current=\"page\"" if k == active else ""}>{n}</a>' for n, h, k in items)
 
-    if lang_pre:  # en/ altındayız
-        tr_href, en_href = "../", "./"
-    else:
-        tr_href, en_href = "./", "en/"
-    lang_html = (f'<a href="{tr_href}" lang="tr" hreflang="tr"{" aria-current=\"true\"" if lang == "tr" else ""}>TR</a>'
-                 f'<span aria-hidden="true">/</span>'
-                 f'<a href="{en_href}" lang="en" hreflang="en"{" aria-current=\"true\"" if lang == "en" else ""}>EN</a>')
+    lang_html = '<span aria-hidden="true">/</span>'.join(
+        f'<a href="{(lang_pre + d) or "./"}" lang="{c}" hreflang="{c}"{" aria-current=\"true\"" if c == lang else ""}>{ab}</a>'
+        for c, d, ab, *_ in LANGS)
 
     html = f"""<!doctype html>
 <html lang="{lang}">
@@ -167,13 +188,13 @@ def page(*, out, src, lang, title, desc, path, active=None, schema=(), alternate
   <meta property="og:description" content="{desc}">
   <meta property="og:url" content="{canonical}">
   <meta property="og:image" content="{SITE}assets/og.png">
-  <meta property="og:locale" content="{'tr_TR' if lang == 'tr' else 'en_GB'}">
+  <meta property="og:locale" content="{dict((c, l) for c, _d, _a, l, _s in LANGS)[lang]}">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="theme-color" content="{theme_color}">
   <link rel="icon" href="{pre}assets/logo-mark.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="{fonts or FONTS}">
+  <link rel="stylesheet" href="{(fonts or FONTS).replace('&display=', LANG_FONTS.get(lang, '') + '&display=')}">
   <link rel="stylesheet" href="{pre}styles.css">{f'{chr(10)}  <link rel="stylesheet" href="{pre}{extra_css}">' if extra_css else ''}{ld}
 </head>
 <body class="theme-{theme}">
@@ -276,7 +297,14 @@ def demo_switch(theme, local, pre, lang):
   body {{ padding-bottom: 72px; }}
 </style>"""
     
-ALT_HOME = [("tr", ""), ("en", "en/"), ("x-default", "")]
+ALT_HOME = [(c, d) for c, d, *_ in LANGS] + [("x-default", "")]
+
+HOME_META = {
+    "en": ("Özcan Law Office | Lawyers in İzmir, Turkey · Since 1993",
+           "Law office in İzmir, Turkey since 1993: commercial, family, inheritance, real estate and criminal law. Cross-border matters; Turkish, English and Greek."),
+    "el": ("Δικηγορικό Γραφείο Özcan | Δικηγόροι στη Σμύρνη · Από το 1993",
+           "Δικηγορικό γραφείο στη Σμύρνη από το 1993: εμπορικό, οικογενειακό, κληρονομικό, ακίνητα, ποινικό δίκαιο. Διασυνοριακές υποθέσεις στα ελληνικά."),
+}
 
 def build(theme):
   return [
@@ -296,11 +324,10 @@ def build(theme):
          title="Çerez Politikası | Özcan Hukuk Bürosu",
          desc="Özcan Hukuk Bürosu internet sitesi çerez politikası.",
          schema=[crumbs_schema([("Ana sayfa", ""), ("Çerez Politikası", "cerez-politikasi.html")])]),
-    page(theme=theme, out="en/index.html", src="en.html", lang="en", path="en/", alternates=ALT_HOME,
-         title="Özcan Law Office | Lawyers in İzmir, Turkey · Since 1993",
-         desc="Law office in İzmir, Turkey since 1993: commercial, family, inheritance, real estate and criminal law. Cross-border matters; Turkish, English and Greek.",
-         schema=[org_schema()]),
-]
+]  + [
+    page(theme=theme, out=d + "index.html", src=src, lang=c, path=d, alternates=ALT_HOME,
+         title=HOME_META[c][0], desc=HOME_META[c][1], schema=[org_schema()])
+    for c, d, _a, _l, src in LANGS if d]
 
 pages = []
 for th in THEMES:
@@ -312,7 +339,7 @@ sitemap = ['<?xml version="1.0" encoding="UTF-8"?>',
            '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">']
 for p in pages:
     sitemap.append(f"  <url><loc>{SITE + p}</loc><lastmod>{UPDATED}</lastmod>")
-    if p in ("", "en/"):
+    if p in LANG_DIR.values():
         for h, u in ALT_HOME:
             sitemap.append(f'    <xhtml:link rel="alternate" hreflang="{h}" href="{SITE + u}"/>')
     sitemap.append("  </url>")
