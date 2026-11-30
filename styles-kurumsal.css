@@ -37,8 +37,14 @@ h1, h2, h3 { font-weight: 400; letter-spacing: -.02em; line-height: 1.08; font-v
 .brand { grid-area: brand; }
 .nav-l { grid-area: navl; justify-content: flex-end; }
 .nav-r { grid-area: navr; }
-.brand svg { width: 22px; height: 36px; --scale: var(--bronze); }
-.brand span { font: 600 1.15rem/1 var(--sans); letter-spacing: .01em; }
+/* Logo: işaret | ÖZCAN / HUKUK BÜROSU */
+.brand { gap: 16px; color: var(--ink); }
+.brand svg { width: 37px; height: 48px; flex: none; --scale: var(--bronze); }
+.brand .brand-rule { width: 1px; height: 40px; background: currentColor; opacity: .2; }
+.brand .brand-txt { display: grid; gap: 8px; justify-items: start; }
+.brand .brand-name { font: 500 1.6rem/.8 "Newsreader", Georgia, serif; font-variation-settings: "opsz" 72; letter-spacing: .22em; margin-right: -.22em; }
+.brand .brand-sub { font: 600 .63rem/1 var(--sans); letter-spacing: .34em; margin-right: -.34em; color: var(--ink-2); white-space: nowrap; }
+html[lang="el"] .brand .brand-sub { letter-spacing: .12em; margin-right: -.12em; }
 .nav a { font-size: .93rem; color: #374151; }
 .nav a::after { background: var(--bronze); bottom: 0; }
 .nav .phone { background: var(--ink); color: #fff; border-radius: 999px; padding: 10px 18px; margin-left: 6px; }
@@ -49,7 +55,7 @@ h1, h2, h3 { font-weight: 400; letter-spacing: -.02em; line-height: 1.08; font-v
 .hero { border-bottom: 0; grid-template-columns: 1.45fr 1fr; gap: 56px; position: relative; padding: 24px 0 8px; }
 .hero::before {
   content: ""; position: absolute; z-index: 0; pointer-events: none;
-  right: -180px; top: -60px; width: 560px; height: 906px;
+  right: -180px; top: -60px; width: 560px; height: 735px;
   background: url("assets/logo-mark-ghost.svg") no-repeat center / contain;
 }
 .hero > * { position: relative; z-index: 1; }
@@ -135,7 +141,8 @@ h1, h2, h3 { font-weight: 400; letter-spacing: -.02em; line-height: 1.08; font-v
 
 /* Alt bilgi */
 .site-footer { background: var(--ink); }
-.site-footer .brand span { color: #fff; }
+.site-footer .brand { color: #fff; }
+.site-footer .brand .brand-sub { color: rgba(255,255,255,.7); }
 .site-footer .brand svg { --scale: var(--wine-soft); }
 .foot-grid .label { color: var(--wine-soft); }
 
@@ -150,11 +157,18 @@ h1, h2, h3 { font-weight: 400; letter-spacing: -.02em; line-height: 1.08; font-v
   html { scroll-padding-top: 84px; }
   .mast .wrap { grid-template-columns: 1fr auto; grid-template-areas: "brand actions" "navl navl" "navr navr"; gap: 0 16px; min-height: 68px; }
   .mobile-actions { grid-area: actions; }
+  .brand { gap: 12px; }
+  .brand svg { width: 31px; height: 40px; }
+  .brand .brand-rule { height: 32px; }
+  .brand .brand-txt { gap: 6px; }
+  .brand .brand-name { font-size: 1.3rem; }
+  .brand .brand-sub { font-size: .56rem; letter-spacing: .3em; margin-right: -.3em; }
+  html[lang="el"] .brand .brand-sub { letter-spacing: .1em; margin-right: -.1em; }
   .mast.open .nav-l { border-top: 1px solid var(--rule); }
   .mast.open .nav a { font-family: var(--sans); font-size: 1.05rem; font-weight: 500; }
   .mast.open .nav .phone { background: none; color: var(--ink); border-radius: 0; padding: 14px 0; margin: 0; }
   .hero { gap: 0; grid-template-columns: 1fr; }
-  .hero::before { right: -160px; top: -40px; width: 380px; height: 615px; opacity: .8; }
+  .hero::before { right: -160px; top: -40px; width: 380px; height: 499px; opacity: .8; }
   .hero-lead { border-bottom: 0; padding: 48px 0 24px; }
   .hero-side { padding-top: 8px; padding-bottom: 8px; }
   .motto .wrap { grid-template-columns: 1fr; padding-top: 48px; padding-bottom: 48px; }
@@ -168,4 +182,10 @@ h1, h2, h3 { font-weight: 400; letter-spacing: -.02em; line-height: 1.08; font-v
   .area, .area:nth-child(even), .area:not(:nth-child(3n+1)) { padding: 22px; border-left: 1px solid var(--rule); }
   .person, .person + .person { padding: 14px 14px 6px; border: 1px solid var(--rule); }
   .section { padding: 72px 0; }
+}
+@media (max-width: 359px) {
+  .mast .brand .brand-rule { display: none; }
+  .mast .brand { gap: 10px; }
+  .mast .brand .brand-name { font-size: 1.15rem; letter-spacing: .18em; margin-right: -.18em; }
+  .mast .brand .brand-sub { font-size: .5rem; letter-spacing: .2em; margin-right: -.2em; }
 }

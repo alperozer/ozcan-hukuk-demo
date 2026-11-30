@@ -25,23 +25,23 @@ THEMES = {
     # tema: (çıktı klasörü, ek stil dosyası, yazı tipleri, tema rengi, demo etiketi)
     # Müşteri 30.11.2026'da B · Kurumsal'ı seçti; A · Editoryal kaldırıldı (git geçmişinde duruyor).
     "kurumsal": ("", "styles-kurumsal.css",
-                 "https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;1,6..72,400&display=swap",
+                 "https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap",
                  "#FFFFFF", "B · Kurumsal"),
 }
 
 FONTS = ("https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;"
          "0,9..144,400;1,9..144,300;1,9..144,400&family=IBM+Plex+Mono&family=IBM+Plex+Sans:wght@400;500&display=swap")
 
-MARK = """<svg width="0" height="0" style="position:absolute" aria-hidden="true">
-  <symbol id="mark" viewBox="-30 -61 60 97">
-    <g fill="currentColor">
-      <path fill-rule="evenodd" d="M0,-32 C17,-32 27,-17 27,1 C27,19 17,34 0,34 C-17,34 -27,19 -27,1 C-27,-17 -17,-32 0,-32 Z M1.5,-28.5 C-9,-28.5 -16,-15 -16,1 C-16,17 -9,30.5 -1.5,30.5 C9,30.5 16,17 16,1 C16,-15 9,-28.5 1.5,-28.5 Z"/>
-      <g transform="translate(0,3)" style="fill: var(--scale, currentColor)">
-        <circle cx="0" cy="-59.5" r="2.2"/><rect x="-0.8" y="-58" width="1.6" height="6"/>
-        <rect x="-19" y="-53" width="38" height="1.6" rx="0.8"/>
-        <path d="M-13,-52 L-18.5,-41.5 L-17.5,-41.5 L-13,-50 L-8.5,-41.5 L-7.5,-41.5 Z"/><path d="M-19.5,-41.5 L-6.5,-41.5 Q-13,-35 -19.5,-41.5 Z"/>
-        <path d="M13,-52 L7.5,-41.5 L8.5,-41.5 L13,-50 L17.5,-41.5 L18.5,-41.5 Z"/><path d="M6.5,-41.5 L19.5,-41.5 Q13,-35 6.5,-41.5 Z"/>
-      </g>
+# Logo işareti: Ö harfinin noktaları adalet terazisinin kefeleri.
+MARK_O = "M32,26 C47,26 57,39 57,55 C57,71 47,84 32,84 C17,84 7,71 7,55 C7,39 17,26 32,26 Z M32,30 C24,30 18.5,41 18.5,55 C18.5,69 24,80 32,80 C40,80 45.5,69 45.5,55 C45.5,41 40,30 32,30 Z"
+MARK_SCALE = """<circle cx="32" cy="2.6" r="2.6"/><rect x="31.1" y="4" width="1.8" height="6"/><rect x="9" y="9.2" width="46" height="1.8" rx=".9"/>
+        <path d="M17,11 L11.2,19.4 H12.6 L17,13 L21.4,19.4 H22.8 Z"/><path d="M10,19.4 H24 C22.6,23.2 20,24.6 17,24.6 C14,24.6 11.4,23.2 10,19.4 Z"/>
+        <path d="M47,11 L41.2,19.4 H42.6 L47,13 L51.4,19.4 H52.8 Z"/><path d="M40,19.4 H54 C52.6,23.2 50,24.6 47,24.6 C44,24.6 41.4,23.2 40,19.4 Z"/>"""
+MARK = f"""<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="mark" viewBox="0 0 64 84">
+    <path fill="currentColor" fill-rule="evenodd" d="{MARK_O}"/>
+    <g style="fill: var(--scale, currentColor)">
+        {MARK_SCALE}
     </g>
   </symbol>
 </svg>"""
@@ -109,7 +109,7 @@ def crumbs_schema(items):
 
 T = {
     "tr": dict(
-        skip="İçeriğe geç", home="Özcan Hukuk Bürosu, ana sayfa", menu_open="Menüyü aç", menu_close="Menüyü kapat",
+        skip="İçeriğe geç", brand_sub="HUKUK BÜROSU", home="Özcan Hukuk Bürosu, ana sayfa", menu_open="Menüyü aç", menu_close="Menüyü kapat",
         strip_l="İzmir · Bayraklı", strip_c="Kuruluş 1993 · İzmir Barosu", lang_label="Dil seçimi",
         nav_l=[("Büro", "./#buro", "buro"), ("Çalışma Alanları", "calisma-alanlari.html", "alanlar"), ("Uluslararası", "./#uluslararasi", "intl")],
         nav_r=[("Ekip", "./#ekip", "ekip"), ("İletişim", "./#iletisim", "iletisim")],
@@ -123,7 +123,7 @@ T = {
         address="Eminoğlu Plaza K:7 D:72<br>Bayraklı / İzmir",
     ),
     "en": dict(
-        skip="Skip to content", home="Özcan Law Office, home", menu_open="Open menu", menu_close="Close menu",
+        skip="Skip to content", brand_sub="LAW OFFICE", home="Özcan Law Office, home", menu_open="Open menu", menu_close="Close menu",
         strip_l="İzmir · Turkey", strip_c="Est. 1993 · İzmir Bar", lang_label="Language",
         nav_l=[("The Office", "./#about", "about"), ("Practice Areas", "./#areas", "areas"), ("International", "./#international", "intl")],
         nav_r=[("Team", "./#team", "team"), ("Contact", "./#contact", "contact")],
@@ -137,7 +137,7 @@ T = {
         address="Eminoğlu Plaza, Floor 7, No 72<br>Bayraklı, İzmir, Turkey",
     ),
     "el": dict(
-        skip="Μετάβαση στο περιεχόμενο", home="Δικηγορικό Γραφείο Özcan, αρχική σελίδα", menu_open="Άνοιγμα μενού", menu_close="Κλείσιμο μενού",
+        skip="Μετάβαση στο περιεχόμενο", brand_sub="ΔΙΚΗΓΟΡΙΚΟ ΓΡΑΦΕΙΟ", home="Δικηγορικό Γραφείο Özcan, αρχική σελίδα", menu_open="Άνοιγμα μενού", menu_close="Κλείσιμο μενού",
         strip_l="Σμύρνη · Τουρκία", strip_c="Από το 1993 · Δικηγορικός Σύλλογος Σμύρνης", lang_label="Γλώσσα",
         nav_l=[("Το Γραφείο", "./#grafeio", "grafeio"), ("Τομείς", "./#tomeis", "tomeis"), ("Διεθνή", "./#diethni", "intl")],
         nav_r=[("Ομάδα", "./#omada", "omada"), ("Επικοινωνία", "./#epikoinonia", "epikoinonia")],
@@ -209,7 +209,7 @@ def page(*, out, src, lang, title, desc, path, active=None, schema=(), alternate
   </div></div>
   <div class="mast" id="mast"><div class="wrap">
     <nav class="nav nav-l" id="nav-l" aria-label="{t['nav_label_l']}">{nav(t['nav_l'])}</nav>
-    <a class="brand" href="./" aria-label="{t['home']}"><svg><use href="#mark"/></svg><span>Özcan Hukuk</span></a>
+    <a class="brand" href="./" aria-label="{t['home']}"><svg><use href="#mark"/></svg><span class="brand-rule" aria-hidden="true"></span><span class="brand-txt"><span class="brand-name">ÖZCAN</span><span class="brand-sub">{t['brand_sub']}</span></span></a>
     <nav class="nav nav-r" id="nav-r" aria-label="{t['nav_label_r']}">{nav(t['nav_r'])}<a class="phone" href="tel:{PHONE_TEL}">{t['phone']}</a></nav>
     <div class="mobile-actions">
       <a class="icon-btn" href="mailto:{MAIL}" aria-label="{t['mail']}">{ICON_MAIL}</a>
@@ -227,7 +227,7 @@ def page(*, out, src, lang, title, desc, path, active=None, schema=(), alternate
   <div class="wrap">
     <div class="foot-grid">
       <div class="foot-brand">
-        <a class="brand" href="./" aria-label="{t['home']}"><svg><use href="#mark"/></svg><span>Özcan Hukuk</span></a>
+        <a class="brand" href="./" aria-label="{t['home']}"><svg><use href="#mark"/></svg><span class="brand-rule" aria-hidden="true"></span><span class="brand-txt"><span class="brand-name">ÖZCAN</span><span class="brand-sub">{t['brand_sub']}</span></span></a>
         <p>{t['foot_text']}</p>
       </div>
       <nav aria-label="{t['foot_pages']}">
@@ -345,6 +345,11 @@ for p in pages:
     sitemap.append("  </url>")
 sitemap.append("</urlset>")
 (ROOT / "sitemap.xml").write_text("\n".join(sitemap) + "\n", encoding="utf-8")
+def mark_svg(body, scale, extra=""):
+    return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 84"{extra}>'
+            f'<path fill="{body}" fill-rule="evenodd" d="{MARK_O}"/><g fill="{scale}">{MARK_SCALE}</g></svg>\n')
+(ROOT / "assets/logo-mark.svg").write_text(mark_svg("#14213D", "#A7804A"), encoding="utf-8")
+(ROOT / "assets/logo-mark-ghost.svg").write_text(mark_svg("#F3F1EC", "#EEE6D8"), encoding="utf-8")
 (ROOT / "robots.txt").write_text(f"User-agent: *\nAllow: /\n\nSitemap: {SITE}sitemap.xml\n", encoding="utf-8")
 
 print(("CANLI" if LIVE else "DEMO (noindex)") + f" · {len(pages)} sayfa yazıldı")
